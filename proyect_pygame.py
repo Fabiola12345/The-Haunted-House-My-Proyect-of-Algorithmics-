@@ -137,12 +137,13 @@ def spawn_ghost_left_infinite():
 
 #--- Música de fondo ---
 
-mixer.music.load('gameplay_bg.mp3') #carga la música de fondo
+url = 'assets/' #ruta de la carpeta de assets
+mixer.music.load(url + 'gameplay_bg.mp3') #carga la música de fondo
 mixer.music.play(-1) #reproduce la música en bucle
-kill_sound = mixer.Sound('kill.mp3') #carga el sonido de matar fantasmas
-heart_sound = mixer.Sound('broken_heart.mp3') #carga el sonido de recoger corazón
-game_over_sound = mixer.Sound('game_over.mp3') #carga el sonido de Game Over
-click = mixer.Sound('click_button.mp3') #carga el sonido de click
+kill_sound = mixer.Sound(url + 'kill.mp3') #carga el sonido de matar fantasmas
+heart_sound = mixer.Sound(url + 'broken_heart.mp3') #carga el sonido de recoger corazón
+game_over_sound = mixer.Sound(url + 'game_over.mp3') #carga el sonido de Game Over
+click = mixer.Sound(url + 'click_button.mp3') #carga el sonido de click
 
 
 #--- Bucle principal del juego ---
@@ -227,11 +228,11 @@ while game: #bucle principal del juego
         score_total = font_text.render(f'Score: {points_value}', True, (255, 255, 255)) #actualiza el texto de puntuación total
         window.blit(score_total, (490, 380)) #dibuja la puntuación total
         
-        with open('max_score.json', 'r', encoding="utf-8") as f: #abre el archivo de puntuación máxima
+        with open(url + 'max_score.json', 'r', encoding="utf-8") as f: #abre el archivo de puntuación máxima
             data = load(f) #carga los datos del archivo de puntuación máxima
             max_score_value = data.get('max_score', 0) #obtiene la puntuación máxima del archivo, si no existe, se establece en 0
             
-        with open('max_score.json', 'w', encoding="utf-8") as f: #abre el archivo de puntuación máxima en modo escritura
+        with open(url + 'max_score.json', 'w', encoding="utf-8") as f: #abre el archivo de puntuación máxima en modo escritura
             data = {'max_score': max(points_value, max_score_value)} #actualiza la puntuación máxima si es mayor que la anterior
             dump(data, f) #guarda los datos en el archivo de puntuación máxima
             max_score_value = data['max_score'] #actualiza el valor de la puntuación máxima
